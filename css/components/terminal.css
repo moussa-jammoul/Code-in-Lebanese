@@ -1,0 +1,91 @@
+/* Terminal panel: docked under the editor, square, with a "Terminal" label.
+   Inside it, .terminal is the scroll container. */
+.terminal-panel {
+    flex: 3 1 0;            /* 3 parts of the height; the editor gets 7 */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--terminal-surface);
+    border-top: 1px solid var(--window-divider);
+    border-radius: 0;       /* square corners */
+}
+
+.terminal-panel__header {
+    flex: 0 0 var(--terminal-header-height);
+    display: flex;
+    align-items: stretch;
+    padding: 0 var(--content-padding);
+    background: var(--terminal-header-bg);
+    border-bottom: 1px solid var(--window-divider);
+}
+
+.terminal-panel__title {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--terminal-header-text);
+    border-bottom: 1px solid var(--accent);   /* marks the open tab */
+    margin-bottom: -1px;
+    user-select: none;
+}
+
+/* ---------- Output area ---------- */
+.terminal {
+    flex: 1;
+    min-height: 0;          /* lets the flex child shrink so overflow can scroll */
+    padding: var(--content-padding);
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: var(--font-size);
+    line-height: var(--terminal-line-height);
+    color: var(--terminal-text);
+    outline: none;          /* the window's active state shows the focus instead */
+    cursor: text;
+}
+
+.terminal ::selection { background: var(--terminal-selection); }
+
+.terminal__output { white-space: pre-wrap; word-break: break-word; }
+.terminal__line   { min-height: var(--terminal-line-height); }
+
+/* ---------- Prompt line (always sits under the last output line) ---------- */
+.terminal__prompt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--terminal-line-height);
+}
+
+.terminal__prompt-symbol {
+    color: var(--terminal-prompt);
+    font-weight: 500;
+    user-select: none;
+}
+
+/* Block cursor: blinks when the window is active... */
+.terminal__cursor {
+    width: 0.6em;
+    height: 1.15em;
+    background: var(--terminal-cursor);
+    animation: terminal-cursor-blink 1.1s steps(1) infinite;
+}
+
+/* ...and becomes a hollow block when the window is not active */
+.window:not(:focus-within) .terminal__cursor {
+    background: transparent;
+    outline: 1px solid var(--terminal-cursor);
+    outline-offset: -1px;
+    animation: none;
+}
+
+@keyframes terminal-cursor-blink {
+    0%, 55%   { opacity: 1; }
+    56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal__cursor { animation: none; }
+}

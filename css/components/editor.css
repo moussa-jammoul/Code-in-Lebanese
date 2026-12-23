@@ -1,0 +1,46 @@
+/* Editor: a plain textarea + a line-number gutter on the LEFT */
+.editor {
+    flex: 7 1 0;            /* 7 parts of the height; the terminal panel gets 3 */
+    min-height: 0;
+    display: flex;
+}
+
+.editor__input,
+.editor__gutter {
+    margin: 0;
+    padding: var(--content-padding) 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+}
+
+.editor__gutter {
+    flex: 0 0 auto;
+    min-width: 56px;
+    padding-left: 16px;
+    padding-right: 14px;
+    background: var(--gutter-bg);
+    color: var(--gutter-text);
+    border-right: 1px solid var(--gutter-border);
+    text-align: right;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;      /* scrolled by JS, in sync with the textarea */
+    user-select: none;
+}
+
+.editor__input {
+    flex: 1;
+    min-width: 0;
+    padding-left: var(--content-padding);
+    padding-right: var(--content-padding);
+    background: transparent;
+    color: var(--text);
+    caret-color: var(--caret);
+    border: 0;
+    outline: 0;
+    resize: none;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 4;
+}

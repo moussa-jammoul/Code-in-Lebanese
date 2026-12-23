@@ -1,0 +1,51 @@
+/* Base layout: the page holds ONE connected window. Theme variables only. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;       /* the page never scrolls; the editor and terminal scroll themselves */
+}
+
+body {
+    background: var(--desktop-bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-ui);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+}
+
+.desktop {
+    height: 100%;
+    max-width: var(--desktop-max-width);
+    margin: 0 auto;
+    padding: var(--desktop-padding);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr); /* the single window fills the whole page */
+}
+
+::selection { background: var(--selection); }
+
+/* Thin, rounded, macOS-like scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}

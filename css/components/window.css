@@ -1,0 +1,78 @@
+/* The macOS-style window. It holds the editor and, docked below it, the terminal. */
+.window {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--editor-surface);
+    -webkit-backdrop-filter: var(--window-backdrop);
+    backdrop-filter: var(--window-backdrop);
+    border: 1px solid var(--window-border);
+    border-radius: var(--window-radius);
+    box-shadow: var(--window-shadow-inactive);
+    overflow: hidden;
+    transition: box-shadow var(--transition-fast);
+}
+
+/* While you are inside the window it is "active", like a real macOS window */
+.window:focus-within {
+    box-shadow: var(--window-shadow-active);
+}
+
+.window__titlebar {
+    flex: 0 0 var(--titlebar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: var(--titlebar-bg);
+    border-bottom: 1px solid var(--window-divider);
+    transition: background var(--transition-fast);
+}
+.window:not(:focus-within) .window__titlebar {
+    background: var(--titlebar-bg-inactive);
+}
+
+/* ---------- Traffic lights ---------- */
+.window__dots {
+    display: flex;
+    gap: 8px;
+}
+
+.window__dot {
+    position: relative;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+    transition: background var(--transition-fast);
+}
+.window__dot--close    { background: var(--dot-close); }
+.window__dot--minimize { background: var(--dot-minimize); }
+.window__dot--maximize { background: var(--dot-maximize); }
+
+/* Unfocused window: lights turn grey, until you hover them */
+.window:not(:focus-within) .window__dots:not(:hover) .window__dot {
+    background: var(--dot-inactive);
+}
+
+/* Hovering the group reveals the small glyph inside each light */
+.window__dot::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 700 9px/1 var(--font-ui);
+    color: var(--dot-glyph);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+.window__dot--close::after    { content: "\00d7"; font-size: 11px; }
+.window__dot--minimize::after { content: "\2212"; }
+.window__dot--maximize::after { content: "+"; }
+.window__dots:hover .window__dot::after { opacity: 1; }
+
+/* Optional buttons slot, pushed to the right of the title bar */
+.window__actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
