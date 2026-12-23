@@ -15,6 +15,9 @@ export async function runTranslatedCode(code , outputService) {
     console.error = (...args) => logs.addLog(...args);
 
     try{
+    //adding try catch to user input , errors without it already get logged , but with double error e.g error : Error :... , so handling them via an inject 
+    //try catch prevent it
+    code = "try{" + code + "}catch(error){console.log(error);}";
     let exec = new AsyncFunction(code); 
     await exec();
     } catch(err){

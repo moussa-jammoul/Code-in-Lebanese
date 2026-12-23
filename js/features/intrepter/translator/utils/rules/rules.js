@@ -2,7 +2,7 @@ export const KEYWORDS = {
     // ── Variables & Constants ─────────────────────────────────────
     let: {
         js: "let",
-        aliases: ["hot", "khali", "motaghair"]
+        aliases: ["hot", "khali",  "hotole"]
     },
     const: {
         js: "const",
@@ -12,7 +12,7 @@ export const KEYWORDS = {
     // ── Output / Input ─────────────────────────────────────────────
     print: {
         js: "console.log",
-        aliases: ["atba", "taba", "tba", "aktob", "farjina", "farjini"]
+        aliases: ["atba", "taba", "tba", "aktob", "farjina", "farjini" ]
     },
 
     // ── Control Flow ───────────────────────────────────────────────
@@ -62,7 +62,7 @@ export const KEYWORDS = {
     },
     return: {
         js: "return",
-        aliases: ["raja"]
+        aliases: ["raja" , "rajea"]
     },
     await : {
         js:"await",
