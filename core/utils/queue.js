@@ -26,7 +26,7 @@ export class Queue {
         if(this.#size == this.#maxsize){
             throw new QueueFullError();
         }
-        const tail = (this.#head + self.size) % this.#data.length;
+        const tail = (this.#head + this.#size) % this.#maxsize;
         this.#data[tail] = data;
         this.#size++;
     }
@@ -34,6 +34,7 @@ export class Queue {
     dequeue(){
         if(this.#size == 0) throw new QueueEmptyError();
         const data = this.#data[this.#head];
+        this.#data[this.#head] = undefined; // release the slot so the old log can be garbage collected
         this.#head = (this.#head + 1) % this.#maxsize;
         this.#size -= 1;
         return data;

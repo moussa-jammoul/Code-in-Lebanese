@@ -1,28 +1,32 @@
-import { OutPutService } from "../../../../../core/utils/outputsServices";
-import { Queue, QueueEmptyError, QueueFullError } from "../../../../../core/utils/queue";
+import { OutPutService } from "../../../../../core/utils/outputsServices.js";
+import { Queue, QueueEmptyError, QueueFullError } from "../../../../../core/utils/queue.js";
+import { joinLogArguments } from "./formatLogArguments.js";
 
 
 
 export class QueueLogger {
     #logs = new Queue(50);
     #outputService = new OutPutService();
-    constructor(queue  = null , outPutService){
-        if(queue === null) return;
-        this.#logs = queue;//to pass a custom queue
+    #drainTimer = null;
+
+    constructor(outPutService ){
         this.#outputService = outPutService
+        this.start(); // drain automatically from the moment the logger exists
     }
 
-    addLog(log){
+    // takes everything console.log received, joins it with spaces into ONE string, queues that string
+    addLog(...logArguments){
+        const log = joinLogArguments(logArguments);
+
         try {
             this.#logs.enqueue(log);
+           
         } catch (error) {
             if(error instanceof QueueFullError){
-                console.log("logs queue full");
+                this.drainLogs();
+                this.#logs.enqueue(log);
             }
-            else{
-                throw error;
-            }
-            
+         
         }    
     }
 
@@ -31,18 +35,29 @@ export class QueueLogger {
         try {
             while(true){
                 log = this.#logs.dequeue();
+            
                 this.#outputService.appendOutputText(log);
             }
             
         } catch (error) {
              if(error instanceof QueueEmptyError){
-                console.log("log queue empty");
+                //done
             }
-            else{
-                throw error;
-            }
+            
         }
     }
 
+    //auto drain after 200 ms
+    start(intervalMs = 200) {
+        if (this.#drainTimer !== null) return;          
+        this.#drainTimer = setInterval(() => this.drainLogs(), intervalMs);
+    }
+
+    //stop the auto drain
+    stop() {
+        clearInterval(this.#drainTimer);
+        this.#drainTimer = null;
+        this.drainLogs();                             
+    }
 
 }

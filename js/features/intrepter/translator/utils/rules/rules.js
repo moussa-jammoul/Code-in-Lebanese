@@ -22,7 +22,7 @@ export const KEYWORDS = {
     },
     else: {
         js: "else",
-        aliases: ["wala", "ghair"]
+        aliases: ["wala", "ghair" ,"eza_la"]
     },
     switch: {
         js: "switch",
@@ -58,13 +58,16 @@ export const KEYWORDS = {
     // ── Functions ──────────────────────────────────────────────────
     function: {
         js: "function",
-        aliases: ["amol", "aomol"]
+        aliases: ["amol", "aomol" , "amal"]
     },
     return: {
         js: "return",
         aliases: ["raja"]
     },
-
+    await : {
+        js:"await",
+        aliases: ["ntor" , "ru2" , "ntora"]
+    },
     // ── Booleans & Empty Values ────────────────────────────────────
     true: {
         js: "true",
@@ -91,7 +94,7 @@ export const KEYWORDS = {
     // ── Logical Operators ──────────────────────────────────────────
     and: {
         js: "&&",
-        aliases: ["w", "kaman", "kamana"]
+        aliases: ["kaman", "kamana"]
     },
     or: {
         js: "||",
@@ -153,7 +156,7 @@ export const KEYWORDS = {
     // ── Error Handling ─────────────────────────────────────────────
     try: {
         js: "try",
-        aliases: ["jarab"]
+        aliases: ["jarab" , "jareb"]
     },
     catch: {
         js: "catch",
@@ -161,6 +164,6 @@ export const KEYWORDS = {
     },
     throw: {
         js: "throw",
-        aliases: ["armi", "arma", "zit", "zat", "kab"]
+        aliases: ["armi", "arma", "zit", "zat", "kab" ,"keb"]
     }
 };

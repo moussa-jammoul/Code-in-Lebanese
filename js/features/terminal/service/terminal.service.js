@@ -12,6 +12,7 @@ export class TerminalService extends OutPutService {
     #changeListeners = new Set();
 
     constructor(initialOutputText = "") {
+        super();
         this.#currentOutputText = initialOutputText;
     }
 
