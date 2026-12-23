@@ -1,16 +1,11 @@
-/* ==========================================================
-   THEME: macOS dark
-   Only design tokens live here. No selectors besides :root.
-   To re-theme the app, create another file with the same
-   variables and swap the <link> in index.html.
-   ========================================================== */
+
 :root {
-    /* ---------- Desktop background: one large, smooth, dark gradient ---------- */
+    
     --desktop-bg: linear-gradient(135deg, #090a11 0%, #151833 50%, #0b0c16 100%);
     --desktop-padding: clamp(14px, 3vw, 40px);
     --desktop-max-width: 1100px;
 
-    /* ---------- Window material (frosted glass) ---------- */
+    
     --editor-surface: rgba(28, 28, 33, 0.74);
     --window-backdrop: blur(28px) saturate(170%);
     --window-radius: 12px;
@@ -24,12 +19,12 @@
         0 0 0 0.5px rgba(0, 0, 0, 0.5),
         0 10px 28px rgba(0, 0, 0, 0.30);
 
-    /* ---------- Title bar ---------- */
+   
     --titlebar-bg: rgba(255, 255, 255, 0.07);
     --titlebar-bg-inactive: rgba(255, 255, 255, 0.03);
     --titlebar-height: 44px;
 
-    /* ---------- Traffic lights ---------- */
+    
     --dot-close: #ff5f57;
     --dot-minimize: #febc2e;
     --dot-maximize: #28c840;
@@ -37,11 +32,11 @@
     --dot-glyph: rgba(0, 0, 0, 0.55);
     --dot-size: 12px;
 
-    /* ---------- Accent ---------- */
+   
     --accent: #0a84ff;
     --accent-soft: #3d9bff;
 
-    /* ---------- Buttons ---------- */
+    
     --button-bg: rgba(255, 255, 255, 0.09);
     --button-bg-hover: rgba(255, 255, 255, 0.15);
     --button-text: #e8e8ed;
@@ -53,18 +48,18 @@
     --button-primary-text: #ffffff;
     --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.45);
 
-    /* ---------- Text ---------- */
+   
     --text: #e6e6eb;
     --selection: rgba(10, 132, 255, 0.40);
     --caret: #3d9bff;
 
-    /* ---------- Editor ---------- */
+    
     --gutter-bg: rgba(255, 255, 255, 0.03);
     --gutter-text: #686a78;
     --gutter-border: rgba(255, 255, 255, 0.07);
 
-    /* ---------- Terminal panel ---------- */
-    --terminal-surface: rgba(8, 8, 10, 0.93);   /* almost solid black, like a real terminal */
+   
+    --terminal-surface: rgba(8, 8, 10, 0.93);  
     --terminal-header-bg: rgba(255, 255, 255, 0.04);
     --terminal-header-height: 32px;
     --terminal-header-text: #a1a1aa;
@@ -74,17 +69,17 @@
     --terminal-line-height: 20px;
     --terminal-selection: rgba(255, 255, 255, 0.22);
 
-    /* ---------- Scrollbars ---------- */
+   
     --scrollbar-thumb: rgba(255, 255, 255, 0.22);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
 
-    /* ---------- Typography ---------- */
+   
     --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
     --font-size: 13.5px;
     --line-height: 22px;
     --content-padding: 16px;
 
-    /* ---------- Motion ---------- */
+
     --transition-fast: 120ms ease;
 }

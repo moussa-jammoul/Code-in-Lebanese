@@ -1,4 +1,4 @@
-/* The macOS-style window. It holds the editor and, docked below it, the terminal. */
+
 .window {
     display: flex;
     flex-direction: column;
@@ -13,7 +13,6 @@
     transition: box-shadow var(--transition-fast);
 }
 
-/* While you are inside the window it is "active", like a real macOS window */
 .window:focus-within {
     box-shadow: var(--window-shadow-active);
 }
@@ -31,7 +30,6 @@
     background: var(--titlebar-bg-inactive);
 }
 
-/* ---------- Traffic lights ---------- */
 .window__dots {
     display: flex;
     gap: 8px;
@@ -49,12 +47,12 @@
 .window__dot--minimize { background: var(--dot-minimize); }
 .window__dot--maximize { background: var(--dot-maximize); }
 
-/* Unfocused window: lights turn grey, until you hover them */
+
 .window:not(:focus-within) .window__dots:not(:hover) .window__dot {
     background: var(--dot-inactive);
 }
 
-/* Hovering the group reveals the small glyph inside each light */
+
 .window__dot::after {
     position: absolute;
     inset: 0;
@@ -70,7 +68,7 @@
 .window__dot--maximize::after { content: "+"; }
 .window__dots:hover .window__dot::after { opacity: 1; }
 
-/* Optional buttons slot, pushed to the right of the title bar */
+
 .window__actions {
     margin-left: auto;
     display: flex;

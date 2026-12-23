@@ -1,6 +1,6 @@
-/* Editor: a plain textarea + a line-number gutter on the LEFT */
+
 .editor {
-    flex: 7 1 0;            /* 7 parts of the height; the terminal panel gets 3 */
+    flex: 7 1 0;          
     min-height: 0;
     display: flex;
 }
@@ -25,7 +25,7 @@
     text-align: right;
     white-space: pre;
     font-variant-numeric: tabular-nums;
-    overflow: hidden;      /* scrolled by JS, in sync with the textarea */
+    overflow: hidden;     
     user-select: none;
 }
 
