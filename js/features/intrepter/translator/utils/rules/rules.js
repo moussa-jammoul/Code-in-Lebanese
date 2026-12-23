@@ -48,7 +48,7 @@ export const KEYWORDS = {
     },
     break: {
         js: "break",
-        aliases: ["waf", "waqaf", "wakaf", "atla"]
+        aliases: ["tla"]
     },
     continue: {
         js: "continue",
@@ -66,7 +66,7 @@ export const KEYWORDS = {
     },
     await : {
         js:"await",
-        aliases: ["ntor" , "ru2" , "ntora"]
+        aliases: ["ntor" , "ru" , "ntora"]
     },
     // ── Booleans & Empty Values ────────────────────────────────────
     true: {
@@ -165,5 +165,16 @@ export const KEYWORDS = {
     throw: {
         js: "throw",
         aliases: ["armi", "arma", "zit", "zat", "kab" ,"keb"]
+    },
+
+    //async
+    wait:{
+        js: "new Promise",
+        aliases: ["waef"]
+    },
+
+    timeout:{
+        js: "setTimeout",
+        aliases: ["ayer", "ayerle"]
     }
 };

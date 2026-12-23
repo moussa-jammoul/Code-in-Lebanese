@@ -25,7 +25,7 @@ export class TranslateService {
 
     tokenizeCode(code){
        
-       code = code.replace(/ *(\r?\n|[{}()"`']) */g, ' $1 ');
+       code = code.replace(/ *(\r?\n|(?:=>|[{}()"`'])) */g, ' $1 ');
        this.#parsedData = code.split(" ");
     }
 

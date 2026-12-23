@@ -27,12 +27,14 @@ function cosineSimilarity(vecA, vecB) {
 
 // vectorsIndex is the list built once by vectorizeAllRULES() (passed in, not imported from main.js)
 export function matchKeyword(inputWord, vectorsIndex, threshold = 0.55) {
-    // 1. exact alias: always trusted, even if short ("aw" ,"ru2")
-    const lowerCaseWord = inputWord.toLowerCase();
-    const exactMatch = vectorsIndex.find((entry) => entry.alias === lowerCaseWord);
-    if (exactMatch) return exactMatch.js;
+    // plain numbers 
+    if (/^\d+$/.test(inputWord)) return inputWord;
 
     const clean = sanitizeWord(inputWord);
+
+    
+    const exactMatch = vectorsIndex.find((entry) => entry.alias === clean);
+    if (exactMatch) return exactMatch.js;
 
     // 2. too short to guess safely (e.g. "ms" looked like "msok" -> catch)
     if (clean.length < 3) return inputWord;
