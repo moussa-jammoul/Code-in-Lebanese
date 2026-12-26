@@ -1,19 +1,29 @@
-/* Base layout: the page holds ONE connected window. Theme variables only. */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {
     height: 100%;
     margin: 0;
-    overflow: hidden;       /* the page never scrolls; the editor and terminal scroll themselves */
+    overflow: hidden;       
 }
 
 body {
-    background: var(--desktop-bg);
-    background-attachment: fixed;
+    min-height: 100vh;
+    background:
+        var(--desktop-mountains) bottom / 100% 34vh no-repeat fixed,
+        var(--desktop-stars) ,
+        var(--desktop-sky) fixed;
+    background-color: var(--desktop-bg-color);
+
     color: var(--text);
     font-family: var(--font-ui);
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-size: 100% 34vh, 360px 240px, 360px 240px, 360px 240px, 100% 100%;
+    background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
 }
 
 .desktop {
@@ -22,12 +32,32 @@ body {
     margin: 0 auto;
     padding: var(--desktop-padding);
     display: grid;
-    grid-template-rows: minmax(0, 1fr); /* the single window fills the whole page */
+    grid-template-rows: minmax(0, 1fr); 
+}
+
+.view {
+    box-sizing: border-box;
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    max-width: var(--desktop-max-width);
+    margin: 0 auto;
+}
+
+.view > .window {
+    min-width: 0;
+}
+
+@media (max-width: 800px) {
+    .view {
+        flex-direction: column;
+    }
 }
 
 ::selection { background: var(--selection); }
 
-/* Thin, rounded, macOS-like scrollbars */
+
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) transparent;

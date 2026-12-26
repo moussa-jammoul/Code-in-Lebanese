@@ -1,9 +1,10 @@
 // Composition root: creates services, mounts views. No feature logic here.
+import { mountAiPanel } from "./features/ai/ui/ai_pannel.view.js";
 import { EditorService } from "./features/editor/service/editor.service.js";
 import { mountEditorView } from "./features/editor/ui/editor.view.js";
-import { mountRunButtonView } from "./features/intrepter/executable/ui/runbutton.view.js";
-import { TranslateService } from "./features/intrepter/translator/service/translate.js";
-import { vectorizeAllRULES } from "./features/intrepter/translator/utils/rules/load_vectors_for_rules.js";
+import { mountRunButtonView } from "./features/code/executable/ui/runbutton.view.js";
+import { TranslateService } from "./features/code/translator/service/translate.js";
+import { vectorizeAllRULES } from "./features/code/translator/utils/rules/load_vectors_for_rules.js";
 
 import { TerminalService } from "./features/terminal/service/terminal.service.js";
 import { mountTerminalView } from "./features/terminal/ui/terminal.view.js";
@@ -41,8 +42,10 @@ mountRunButtonView(
     document.getElementById("run-button")
 );
 
-// TODO: the Run button (#run-button) has no behavior yet.
-// It will be wired when the "run" feature is added (js/features/run/...).
+
+mountAiPanel(
+    document.getElementById("ai__panel")
+);
 
 
 

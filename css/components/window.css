@@ -1,5 +1,6 @@
 
 .window {
+    flex: 3;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -13,9 +14,15 @@
     transition: box-shadow var(--transition-fast);
 }
 
+.window:hover,
 .window:focus-within {
     box-shadow: var(--window-shadow-active);
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+    z-index: 1;
 }
+
+
 
 .window__titlebar {
     flex: 0 0 var(--titlebar-height);

@@ -1,0 +1,195 @@
+.ai__panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    min-width: var(--ai-panel-min-width);
+    min-height: var(--ai-panel-min-height);
+    padding: calc(var(--titlebar-height) + var(--ai-panel-padding)) var(--ai-panel-padding) var(--ai-panel-padding);
+    color: var(--text);
+    background:
+        linear-gradient(var(--ai-panel-header), var(--ai-panel-header))
+            top / 100% var(--titlebar-height) no-repeat,
+        var(--ai-panel-bg);
+    border: 1px solid var(--window-border);
+    border-radius: var(--window-radius);
+    transition:
+        flex-grow var(--ai-panel-speed) var(--ai-panel-ease),
+        transform var(--ai-panel-speed) var(--ai-panel-ease),
+        border-color var(--ai-panel-speed),
+        box-shadow var(--ai-panel-speed);
+}
+
+.ai__panel::before {
+    content: "";
+    position: absolute;
+    top: calc((var(--titlebar-height) - var(--dot-size)) / 2);
+    left: var(--ai-panel-padding);
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background: var(--dot-close);
+    box-shadow:
+        var(--ai-panel-dot-gap) 0 0 var(--dot-minimize),
+        calc(var(--ai-panel-dot-gap) * 2) 0 0 var(--dot-maximize);
+}
+
+.ai__panel:hover,
+.ai__panel:focus-within {
+    flex-grow: var(--ai-panel-grow);
+    transform: scale(var(--ai-panel-scale));
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+    z-index: 1;
+}
+
+.ai__box {
+    flex: 1;
+}
+
+.ai__panel {
+    padding: var(--titlebar-height) 0 0;
+    overflow: hidden;
+}
+
+.ai__title {
+    position: absolute;
+    top: 0;
+    right: var(--ai-panel-padding);
+    margin: 0;
+    font: 600 13px/var(--titlebar-height) var(--font-ui);
+    color: var(--text);
+}
+
+.ai__box {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: var(--ai-gap);
+    border-top: 1px solid var(--window-divider);
+    font-family: var(--font-ui);
+}
+
+.ai__empty {
+    margin: auto;
+    text-align: center;
+}
+
+.ai__empty[hidden] { display: none; }
+
+.ai__icon svg {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 0 16px rgba(61, 155, 255, 0.45));
+}
+
+.ai__greeting {
+    margin: var(--ai-gap) 0 4px;
+    font-size: 17px;
+}
+
+.ai__subtitle {
+    margin: 0;
+    font-size: var(--font-size);
+    color: var(--ai-text-muted);
+}
+
+.ai__message {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: var(--window-radius);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    white-space: pre-wrap;        
+    overflow-wrap: anywhere;      
+}
+
+.ai__message--user {
+    align-self: flex-end;         
+    background: var(--accent);
+    color: #fff;
+}
+
+.ai__message--reply {
+    align-self: flex-start;
+    background: var(--ai-input-bg);
+    border: 1px solid var(--window-border);
+}
+
+.ai__textarea { padding: var(--ai-gap); }
+
+.ai__composer {
+    padding: 10px;
+    background: var(--ai-input-bg);
+    border: 1px solid var(--window-border);
+    border-radius: var(--window-radius);
+}
+
+.ai__composer:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.ai__input {
+    box-sizing: border-box;
+    width: 100%;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    caret-color: var(--caret);
+    font: var(--font-size)/var(--line-height) var(--font-ui);
+}
+
+.ai__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ai__mode,
+.ai__send {
+    border: 1px solid var(--button-border);
+    border-radius: var(--button-radius);
+    background: var(--button-bg);
+    color: var(--button-text);
+    font: 500 12px var(--font-ui);
+    cursor: pointer;
+}
+
+.ai__mode { padding: 5px 10px; }
+
+.ai__mode[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+.ai__send {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    background: var(--button-primary-bg);
+}
+
+.ai__send svg { width: 16px; height: 16px; }
+
+.ai__send:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.ai__mode:focus-visible,
+.ai__send:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai__panel { transition: none; }
+}

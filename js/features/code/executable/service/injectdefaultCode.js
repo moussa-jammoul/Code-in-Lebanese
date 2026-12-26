@@ -11,9 +11,13 @@ export class InjectCodeServiceDefault extends InjectCodeServiceInternface{
         
     }
 
+    //injectAsync
+
     injectTryCatch(code){
         return "try{" + code + "}catch(error){console.log(error);}";
     }
+
+
 
     
 }

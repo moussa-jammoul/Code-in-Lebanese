@@ -29,8 +29,9 @@ function cosineSimilarity(vecA, vecB) {
 export function matchKeyword(inputWord, vectorsIndex, threshold = 0.55) {
     // plain numbers 
     if (/^\d+$/.test(inputWord)) return inputWord;
-
-    const clean = sanitizeWord(inputWord);
+    let copy = inputWord;
+    const clean = sanitizeWord(copy);
+    console.log(clean);
 
     
     const exactMatch = vectorsIndex.find((entry) => entry.alias === clean);

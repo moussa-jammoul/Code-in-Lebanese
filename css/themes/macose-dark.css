@@ -1,12 +1,33 @@
 
 :root {
-    
-    --desktop-bg: linear-gradient(135deg, #090a11 0%, #151833 50%, #0b0c16 100%);
-    --desktop-padding: clamp(14px, 3vw, 40px);
-    --desktop-max-width: 1100px;
+       
+    --ai-panel-bg: #1a1a26;
+    --ai-panel-header: #2a2a36;
+    --ai-panel-padding: 1.25rem;
+    --ai-panel-min-width: 280px;
+    --ai-panel-min-height: 240px;
+    --ai-panel-grow: 1.6;
+    --ai-panel-scale: 1.01;
+    --ai-panel-speed: 350ms;
+    --ai-panel-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ai-panel-dot-gap: 20px;
+    --ai-text-muted: #8b8d9b;
+    --ai-input-bg: rgba(255, 255, 255, 0.05);
+    --ai-gap: 12px;
 
     
+    --desktop-bg-color: #070b18;
+    --desktop-stars:
+        radial-gradient(1px 1px at 40px 60px, rgba(255, 255, 255, 0.6), transparent 100%),
+        radial-gradient(1px 1px at 190px 150px, rgba(255, 255, 255, 0.35), transparent 100%),
+        radial-gradient(1.5px 1.5px at 300px 40px, rgba(255, 255, 255, 0.45), transparent 100%);
+    --desktop-mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23141a33' d='M0 200L180 110L320 170L520 60L700 160L900 90L1100 180L1280 100L1440 150V320H0Z'/%3E%3Cpath fill='%230a0e1d' d='M0 270L240 190L430 250L660 170L880 260L1120 200L1300 255L1440 220V320H0Z'/%3E%3C/svg%3E");
+    --desktop-sky: linear-gradient(180deg, #070b18 0%, #121a38 55%, #3a2547 82%, #8a4a4f 100%);
+    --desktop-padding: clamp(14px, 3vw, 30px);
+    --desktop-max-width: 1400px;
+    
     --editor-surface: rgba(28, 28, 33, 0.74);
+    --editor-opacity: 0.85;
     --window-backdrop: blur(28px) saturate(170%);
     --window-radius: 12px;
     --window-border: rgba(255, 255, 255, 0.14);
@@ -33,7 +54,7 @@
     --dot-size: 12px;
 
    
-    --accent: #0a84ff;
+    --accent: #307fff;
     --accent-soft: #3d9bff;
 
     
@@ -46,7 +67,7 @@
     --button-primary-bg: linear-gradient(180deg, #3d9bff 0%, #0a84ff 100%);
     --button-primary-bg-hover: linear-gradient(180deg, #55a8ff 0%, #2492ff 100%);
     --button-primary-text: #ffffff;
-    --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.45);
+    --focus-ring: 0 0 0 1.5px rgba(10, 39, 255, 0.297);
 
    
     --text: #e6e6eb;
@@ -83,3 +104,4 @@
 
     --transition-fast: 120ms ease;
 }
+

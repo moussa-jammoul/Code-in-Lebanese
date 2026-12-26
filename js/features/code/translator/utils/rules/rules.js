@@ -64,10 +64,7 @@ export const KEYWORDS = {
         js: "return",
         aliases: ["raja" , "rajea"]
     },
-    await : {
-        js:"await",
-        aliases: ["ntor" , "ru" , "ntora"]
-    },
+    
     // ── Booleans & Empty Values ────────────────────────────────────
     true: {
         js: "true",
@@ -112,7 +109,7 @@ export const KEYWORDS = {
     },
     notEqual: {
         js: "!==",
-        aliases: ["mish_batsawa", "ma_batsawa", "la_tusawi", "mish_mitl", "ghair_musawi" , "er"]
+        aliases: ["mish_batsawa", "ma_batsawa", "la_tusawi", "mish_mitl", "ghair_musawi" , "gher"]
     },
     greater: {
         js: ">",
@@ -134,11 +131,11 @@ export const KEYWORDS = {
     // ── Math Operators ─────────────────────────────────────────────
     plus: {
         js: "+",
-        aliases: ["zad", "zaid", "jma", "ajma"]
+        aliases: ["zad", "jma", "ajma" , "zid" , "zed"]
     },
     minus: {
         js: "-",
-        aliases: ["nas", "naqas", "nakas", "atrah", "shil"]
+        aliases: ["nas", "naes", "nakas", "atrah", "shil"]
     },
     times: {
         js: "*",
@@ -146,7 +143,7 @@ export const KEYWORDS = {
     },
     divide: {
         js: "/",
-        aliases: ["asma", "qasma", "kasma", "asam", "asom"]
+        aliases: ["asma", "osome" , "kasma", "asom"]
     },
     mod: {
         js: "%",
@@ -168,6 +165,11 @@ export const KEYWORDS = {
     },
 
     //async
+    await : {
+        js:"await",
+        aliases: ["ntor" , "ru" , "ntora"]
+    },
+
     wait:{
         js: "new Promise",
         aliases: ["waef"]
@@ -176,5 +178,39 @@ export const KEYWORDS = {
     timeout:{
         js: "setTimeout",
         aliases: ["ayer", "ayerle"]
-    }
+    },
+
+    //classes and objects
+    class: {
+        js: "class",
+        aliases: ["saf", "sanf", "sonof"]
+    },
+    constructor: {
+        js: "constructor",
+        aliases: ["bani", "ebnile" , "amerle"]
+    },
+    extends: {
+        js: "extends",
+        aliases: ["waras", "wares" ,"waretne"]       
+    },
+    super: {
+        js: "super",
+        aliases: ["abuna" , "jedi" , "baye"]                
+    },
+    this: {
+        js: "this",
+        aliases: ["hayda", "hayde"] 
+    },
+    static: {
+        js: "static",
+        aliases: ["mshtarak"] 
+    },
+    get: {
+        js: "get",
+        aliases: ["jib", "jeb" , "jeble"]   
+    },
+    set: {
+        js: "set",
+        aliases: ["hadid"] 
+    },
 };
