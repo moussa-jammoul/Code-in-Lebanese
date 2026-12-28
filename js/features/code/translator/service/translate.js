@@ -1,10 +1,12 @@
 //a method that will run over the input , change the keys to js keys , return the js code 
 
 import { VECTORS_INDEX } from "../../../../main.js";
+import { ghostWord } from "../utils/ghost_words.js";
 import { matchKeyword } from "../utils/match_the_close_word.js";
+import { sanitizeWord } from "../utils/sanitize.js";
 
 
-//TODO imporve the translator
+
 
 
 export class TranslateService {
@@ -23,9 +25,10 @@ export class TranslateService {
         this.#stringType = null;
     }
 
+
     tokenizeCode(code){
        
-       code = code.replace(/ *(\r?\n|(?:=>|[{}()"`'])) */g, ' $1 ');
+       code = code.replace(/ *(\r?\n|(?:=>|[{}()"`';])) */g, ' $1 ');
        this.#parsedData = code.split(" ");
     }
 
@@ -68,10 +71,18 @@ export class TranslateService {
 
         for(let i = 0 ; i < this.#parsedData.length ; i++){
             let result = this.#parsedData[i];
+
+            if(ghostWord(sanitizeWord(result))){
+                continue;
+            }
+
             if(!this.checkIfInsideString(result)){
+
                result = matchKeyword(result , VECTORS_INDEX);//return the same word if nothing match
             }
+            
             newCode.push(result);
+   
         }
 
         this.resetTranslateConfigs();

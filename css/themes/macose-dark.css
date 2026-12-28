@@ -1,19 +1,19 @@
 
 :root {
        
-    --ai-panel-bg: #1a1a26;
-    --ai-panel-header: #2a2a36;
-    --ai-panel-padding: 1.25rem;
-    --ai-panel-min-width: 280px;
-    --ai-panel-min-height: 240px;
-    --ai-panel-grow: 1.6;
-    --ai-panel-scale: 1.01;
-    --ai-panel-speed: 350ms;
-    --ai-panel-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --ai-panel-dot-gap: 20px;
-    --ai-text-muted: #8b8d9b;
-    --ai-input-bg: rgba(255, 255, 255, 0.05);
-    --ai-gap: 12px;
+    --assistant-panel-bg: #1a1a26;
+    --assistant-panel-header: #2a2a36;
+    --assistant-panel-padding: 1.25rem;
+    --assistant-panel-min-width: 280px;
+    --assistant-panel-min-height: 240px;
+    --assistant-panel-grow: 1.6;
+    --assistant-panel-scale: 1.01;
+    --assistant-panel-speed: 350ms;
+    --assistant-panel-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --assistant-panel-dot-gap: 20px;
+    --assistant-text-muted: #8b8d9b;
+    --assistant-input-bg: rgba(255, 255, 255, 0.05);
+    --assistant-gap: 12px;
 
     
     --desktop-bg-color: #070b18;

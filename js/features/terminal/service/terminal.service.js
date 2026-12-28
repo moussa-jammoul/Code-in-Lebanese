@@ -22,6 +22,12 @@ export class TerminalService extends OutPutService {
         this.#notifyAllChangeListeners();
     }
 
+    clearText(){
+        this.#currentOutputText = "";
+        this.#notifyAllChangeListeners();
+
+    }
+
     // Only lines containing this text are visible ("" = show all lines).
     setVisibleTextFilter(filterText) {
         this.#visibleTextFilter = filterText;

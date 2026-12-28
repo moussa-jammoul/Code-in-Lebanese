@@ -1,11 +1,4 @@
-// Pure helpers to describe an edit and its opposite.
-//
-// A change is: { startIndex, removedText, insertedText }
-//   "at position `startIndex`, `removedText` was taken out and `insertedText` was put in"
-//   typing "a"      -> { startIndex: 3, removedText: "",  insertedText: "a" }
-//   deleting "a"    -> { startIndex: 3, removedText: "a", insertedText: ""  }
 
-// Finds what changed between two texts (the unchanged start and end are ignored).
 export function findChangeBetweenTexts(textBefore, textAfter) {
     const shorterTextLength = Math.min(textBefore.length, textAfter.length);
 
@@ -35,7 +28,7 @@ export function findChangeBetweenTexts(textBefore, textAfter) {
     };
 }
 
-// The opposite change: added text becomes "delete it", deleted text becomes "put it back".
+
 export function createOppositeChange(change) {
     return {
         startIndex: change.startIndex,

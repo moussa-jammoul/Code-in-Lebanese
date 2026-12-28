@@ -1,5 +1,10 @@
-// Composition root: creates services, mounts views. No feature logic here.
-import { mountAiPanel } from "./features/ai/ui/ai_pannel.view.js";
+
+import { mountAssistantPanel } from "./features/assistant/ui/assistant_panel.view.js";
+import { ChatViewService } from "./features/assistant/ui/chat_view.service.js";
+import { ChatService } from "./features/assistant/service/chats_service.js";
+import { ChatMessage } from "./features/assistant/utils/chat_message.js";
+import { Sender } from "./features/assistant/utils/sender.js";
+import { AssistantCommands } from "./features/assistant/utils/commands.js";
 import { EditorService } from "./features/editor/service/editor.service.js";
 import { mountEditorView } from "./features/editor/ui/editor.view.js";
 import { mountRunButtonView } from "./features/code/executable/ui/runbutton.view.js";
@@ -24,7 +29,7 @@ mountEditorView(
     editorService
 );
 
-const terminalService = new TerminalService(); // starts empty
+const terminalService = new TerminalService();
 mountTerminalView(
     {
         outputElement: document.getElementById("terminal-output"),
@@ -35,16 +40,23 @@ mountTerminalView(
 
 const translateService = new TranslateService();
 
+let runButton = document.getElementById("run-button");
 mountRunButtonView(
     editorService,
     terminalService,
     translateService,
-    document.getElementById("run-button")
+    runButton
 );
 
 
-mountAiPanel(
-    document.getElementById("ai__panel")
+const assistantPanelElements = mountAssistantPanel(document.getElementById("assistant__panel"), {
+   
+    onSend: (text) => chatService.addMessage(new ChatMessage(Sender.USER, text)),
+});
+
+const chatService = new ChatService(
+    new ChatViewService(assistantPanelElements),
+    new AssistantCommands(editorService, translateService , terminalService , runButton)
 );
 
 

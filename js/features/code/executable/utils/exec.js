@@ -6,7 +6,7 @@ import { showStopButton } from "../ui/stopbutton.view.js";
 // JavaScript has no global AsyncFunction, so we get it from an empty async function
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
-export async function runTranslatedCode(code , outputService , injectionService) {
+export async function runTranslatedCode(code , outputService , injectionService ) {
    
     const originalLog = console.log;
     const errorOriginalLogs = console.error;
@@ -15,7 +15,8 @@ export async function runTranslatedCode(code , outputService , injectionService)
     console.log = (...args) => logs.addLog(...args);
     console.error = (...args) => logs.addLog(...args);
 
-    const stopButton = showStopButton(); 
+    const stopButton = showStopButton();
+   
 
     try{
     //adding try catch to user input , errors without it already get logged , but with double error e.g error : Error :... , so handling them via an inject 
@@ -28,6 +29,7 @@ export async function runTranslatedCode(code , outputService , injectionService)
     }
      finally{
         stopButton.dispose(); 
+        
         logs.stop();
         console.log = originalLog;
         console.error = errorOriginalLogs;

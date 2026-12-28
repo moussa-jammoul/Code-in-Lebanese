@@ -1,4 +1,4 @@
-// Editor logic. Knows nothing about the DOM. Uses utils only.
+
 import { countLinesInText, createSequenceFromOneTo } from "../utils/lines.js";
 import { BoundedStack } from "../utils/bounded-stack.js";
 import {
@@ -12,6 +12,7 @@ const MAXIMUM_UNDO_HISTORY_SIZE = 100;
 export class EditorService {
     #currentText;
     #undoHistoryStack = new BoundedStack(MAXIMUM_UNDO_HISTORY_SIZE); // holds OPPOSITE changes
+    #textReplacedListeners = new Set();
 
     constructor(initialText = "") {
         this.#currentText = initialText;
@@ -30,6 +31,20 @@ export class EditorService {
         const changeMadeByUser = findChangeBetweenTexts(this.#currentText, newText);
         this.#undoHistoryStack.pushItem(createOppositeChange(changeMadeByUser));
         this.#currentText = newText;
+    }
+
+    
+
+    // Replaces the whole text from CODE (not typing), e.g. by a command.
+    // It is recorded like any edit, so undo brings the old text back.
+    replaceText(newText) {
+        this.recordTextEdit(newText);
+        this.#textReplacedListeners.forEach((listenerFunction) => listenerFunction());
+    }
+
+    // the view subscribes, so it can redraw when the text is replaced
+    subscribeToTextReplaced(listenerFunction) {
+        this.#textReplacedListeners.add(listenerFunction);
     }
 
     // Pops the newest opposite change and applies it.

@@ -1,103 +1,110 @@
-.ai__panel {
+.assistant__panel {
     flex: 1;
     display: flex;
     flex-direction: column;
     position: relative;
     box-sizing: border-box;
-    min-width: var(--ai-panel-min-width);
-    min-height: var(--ai-panel-min-height);
-    padding: calc(var(--titlebar-height) + var(--ai-panel-padding)) var(--ai-panel-padding) var(--ai-panel-padding);
+    min-width: var(--assistant-panel-min-width);
+    min-height: var(--assistant-panel-min-height);
+    padding: calc(var(--titlebar-height) + var(--assistant-panel-padding)) var(--assistant-panel-padding) var(--assistant-panel-padding);
     color: var(--text);
     background:
-        linear-gradient(var(--ai-panel-header), var(--ai-panel-header))
+        linear-gradient(var(--assistant-panel-header), var(--assistant-panel-header))
             top / 100% var(--titlebar-height) no-repeat,
-        var(--ai-panel-bg);
+        var(--assistant-panel-bg);
     border: 1px solid var(--window-border);
     border-radius: var(--window-radius);
     transition:
-        flex-grow var(--ai-panel-speed) var(--ai-panel-ease),
-        transform var(--ai-panel-speed) var(--ai-panel-ease),
-        border-color var(--ai-panel-speed),
-        box-shadow var(--ai-panel-speed);
+        flex-grow var(--assistant-panel-speed) var(--assistant-panel-ease),
+        transform var(--assistant-panel-speed) var(--assistant-panel-ease),
+        border-color var(--assistant-panel-speed),
+        box-shadow var(--assistant-panel-speed);
 }
 
-.ai__panel::before {
+.assistant__panel::before {
     content: "";
     position: absolute;
     top: calc((var(--titlebar-height) - var(--dot-size)) / 2);
-    left: var(--ai-panel-padding);
+    left: var(--assistant-panel-padding);
     width: var(--dot-size);
     height: var(--dot-size);
     border-radius: 50%;
     background: var(--dot-close);
     box-shadow:
-        var(--ai-panel-dot-gap) 0 0 var(--dot-minimize),
-        calc(var(--ai-panel-dot-gap) * 2) 0 0 var(--dot-maximize);
+        var(--assistant-panel-dot-gap) 0 0 var(--dot-minimize),
+        calc(var(--assistant-panel-dot-gap) * 2) 0 0 var(--dot-maximize);
 }
 
-.ai__panel:hover,
-.ai__panel:focus-within {
-    flex-grow: var(--ai-panel-grow);
-    transform: scale(var(--ai-panel-scale));
+.assistant__panel:hover,
+.assistant__panel:focus-within {
+    flex-grow: var(--assistant-panel-grow);
+    transform: scale(var(--assistant-panel-scale));
     border-color: var(--accent);
     box-shadow: var(--focus-ring);
     z-index: 1;
 }
 
-.ai__box {
+.assistant__box {
     flex: 1;
 }
 
-.ai__panel {
+.assistant__panel {
     padding: var(--titlebar-height) 0 0;
     overflow: hidden;
 }
 
-.ai__title {
+.assistant__title {
     position: absolute;
     top: 0;
-    right: var(--ai-panel-padding);
+    right: var(--assistant-panel-padding);
     margin: 0;
     font: 600 13px/var(--titlebar-height) var(--font-ui);
     color: var(--text);
 }
 
-.ai__box {
+.assistant__box {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    padding: var(--ai-gap);
+    padding: var(--assistant-gap);
     border-top: 1px solid var(--window-divider);
     font-family: var(--font-ui);
 }
 
-.ai__empty {
+.assistant__empty {
     margin: auto;
     text-align: center;
 }
 
-.ai__empty[hidden] { display: none; }
+.assistant__empty[hidden] { display: none; }
 
-.ai__icon svg {
+.assistant__icon svg {
     width: 64px;
     height: 64px;
     filter: drop-shadow(0 0 16px rgba(61, 155, 255, 0.45));
 }
 
-.ai__greeting {
-    margin: var(--ai-gap) 0 4px;
+.assistant__greeting {
+    margin: var(--assistant-gap) 0 4px;
     font-size: 17px;
 }
 
-.ai__subtitle {
+.assistant__subtitle {
     margin: 0;
     font-size: var(--font-size);
-    color: var(--ai-text-muted);
+    color: var(--assistant-text-muted);
 }
 
-.ai__message {
+
+.assistant__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.assistant__message {
     max-width: 85%;
     padding: 8px 12px;
     border-radius: var(--window-radius);
@@ -107,33 +114,33 @@
     overflow-wrap: anywhere;      
 }
 
-.ai__message--user {
+.assistant__message--user {
     align-self: flex-end;         
     background: var(--accent);
     color: #fff;
 }
 
-.ai__message--reply {
+.assistant__message--reply {
     align-self: flex-start;
-    background: var(--ai-input-bg);
+    background: var(--assistant-input-bg);
     border: 1px solid var(--window-border);
 }
 
-.ai__textarea { padding: var(--ai-gap); }
+.assistant__textarea { padding: var(--assistant-gap); }
 
-.ai__composer {
+.assistant__composer {
     padding: 10px;
-    background: var(--ai-input-bg);
+    background: var(--assistant-input-bg);
     border: 1px solid var(--window-border);
     border-radius: var(--window-radius);
 }
 
-.ai__composer:focus-within {
+.assistant__composer:focus-within {
     border-color: var(--accent);
     box-shadow: var(--focus-ring);
 }
 
-.ai__input {
+.assistant__input {
     box-sizing: border-box;
     width: 100%;
     resize: none;
@@ -145,51 +152,37 @@
     font: var(--font-size)/var(--line-height) var(--font-ui);
 }
 
-.ai__toolbar {
+.assistant__toolbar {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.ai__mode,
-.ai__send {
-    border: 1px solid var(--button-border);
-    border-radius: var(--button-radius);
-    background: var(--button-bg);
-    color: var(--button-text);
-    font: 500 12px var(--font-ui);
-    cursor: pointer;
-}
-
-.ai__mode { padding: 5px 10px; }
-
-.ai__mode[aria-pressed="true"] {
-    border-color: var(--accent);
-    color: var(--accent-soft);
-}
-
-.ai__send {
+.assistant__send {
     display: grid;
     place-items: center;
     width: 30px;
     height: 30px;
     margin-left: auto;
+    border: 1px solid var(--button-border);
+    border-radius: var(--button-radius);
     background: var(--button-primary-bg);
+    color: var(--button-text);
+    cursor: pointer;
 }
 
-.ai__send svg { width: 16px; height: 16px; }
+.assistant__send svg { width: 16px; height: 16px; }
 
-.ai__send:disabled {
+.assistant__send:disabled {
     opacity: 0.4;
     cursor: default;
 }
 
-.ai__mode:focus-visible,
-.ai__send:focus-visible {
+.assistant__send:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ai__panel { transition: none; }
+    .assistant__panel { transition: none; }
 }

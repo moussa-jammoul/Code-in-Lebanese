@@ -1,17 +1,16 @@
-
-const AI_ICON = `
+const ASSISTANT_ICON = `
 <svg viewBox="0 0 64 64" aria-hidden="true">
   <defs>
-    <linearGradient id="ai-gradient" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="assistant-gradient" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#3d9bff"/>
       <stop offset="1" stop-color="#b07cff"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="url(#ai-gradient)" stroke-width="3" stroke-linecap="round">
+  <g fill="none" stroke="url(#assistant-gradient)" stroke-width="3" stroke-linecap="round">
     <path d="M51 20A23 23 0 1 0 55 32"/>
     <path d="M24 25l-7 7 7 7M40 25l7 7-7 7M35 22l-6 20"/>
   </g>
-  <circle cx="54" cy="25" r="4" fill="url(#ai-gradient)"/>
+  <circle cx="54" cy="25" r="4" fill="url(#assistant-gradient)"/>
 </svg>`;
 
 const SEND_ICON = `
@@ -28,17 +27,17 @@ function el(tag, className, text) {
 }
 
 export function mountChatBody(container) {
-  const empty = el('div', 'ai__empty');
-  const icon = el('div', 'ai__icon');
-  icon.innerHTML = AI_ICON;
+  const empty = el('div', 'assistant__empty');
+  const icon = el('div', 'assistant__icon');
+  icon.innerHTML = ASSISTANT_ICON;
 
   empty.append(
     icon,
-    el('h3', 'ai__greeting', 'What are we learning?'),
-    el('p', 'ai__subtitle', 'learn, ask about your code, or debug your code.')
+    el('h3', 'assistant__greeting', 'Assist'),
+    el('p', 'assistant__subtitle', 'Use /help for help')
   );
 
-  const messages = el('div', 'ai__messages');
+  const messages = el('div', 'assistant__messages');
   messages.setAttribute('aria-live', 'polite');
 
   container.replaceChildren(empty, messages);
@@ -46,25 +45,15 @@ export function mountChatBody(container) {
 }
 
 export function mountChatTextarea(container, { onSend } = {}) {
-  const composer = el('div', 'ai__composer');
-  const input = el('textarea', 'ai__input');
+  const composer = el('div', 'assistant__composer');
+  const input = el('textarea', 'assistant__input');
   input.rows = 2;
-  input.placeholder = 'Chat, ask, or debug…';
-  input.setAttribute('aria-label', 'Message the AI');
+  input.placeholder = 'Type a command, e.g. /help';
+  input.setAttribute('aria-label', 'Message the assistant');
 
-  const toolbar = el('div', 'ai__toolbar');
-  const modes = ['Learn', 'Ask', 'debug/test'].map((name, index) => {
-    const button = el('button', 'ai__mode', name);
-    button.type = 'button';
-    button.setAttribute('aria-pressed', String(index === 0));
-    button.addEventListener('click', () => {
-      modes.forEach(m => m.setAttribute('aria-pressed', String(m === button)));
-      input.focus();
-    });
-    return button;
-  });
+  const toolbar = el('div', 'assistant__toolbar');
 
-  const send = el('button', 'ai__send');
+  const send = el('button', 'assistant__send');
   send.type = 'button';
   send.disabled = true;
   send.setAttribute('aria-label', 'Send message');
@@ -77,8 +66,7 @@ export function mountChatTextarea(container, { onSend } = {}) {
   const submit = () => {
     const text = input.value.trim();
     if (!text || !onSend) return;
-    const mode = modes.find(m => m.getAttribute('aria-pressed') === 'true').textContent;
-    onSend(text, mode);
+    onSend(text);//SEND
     input.value = '';
     update();
   };
@@ -93,19 +81,19 @@ export function mountChatTextarea(container, { onSend } = {}) {
   });
   send.addEventListener('click', submit);
 
-  toolbar.append(...modes, send);
+  toolbar.append(send);
   composer.append(input, toolbar);
   container.replaceChildren(composer);
 
   return { input, send };
 }
 
-export function mountAiPanel(panel, options) {
-  const title = el('h2', 'ai__title', 'AI assistant');
+export function mountAssistantPanel(panel, options) {
+  const title = el('h2', 'assistant__title', 'Assistant');
   panel.prepend(title);
 
   return {
-    ...mountChatBody(panel.querySelector('.ai__box')),
-    ...mountChatTextarea(panel.querySelector('.ai__textarea'), options),
+    ...mountChatBody(panel.querySelector('.assistant__box')),
+    ...mountChatTextarea(panel.querySelector('.assistant__textarea'), options),
   };
 }

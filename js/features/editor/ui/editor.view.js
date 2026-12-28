@@ -49,7 +49,7 @@ export function mountEditorView(
         }
     });
 
-    // Catches undo/redo triggered from the context menu or the OS
+   
     textareaElement.addEventListener("beforeinput", (beforeInputEvent) => {
         if (beforeInputEvent.inputType === "historyUndo") {
             beforeInputEvent.preventDefault();
@@ -66,7 +66,15 @@ export function mountEditorView(
         lineNumbersElement.scrollTop = textareaElement.scrollTop;
     });
 
-    textareaElement.value = editorService.getCurrentText();
-    renderLineNumbers();
-    updateUndoButtonEnabledState();
+    // copies the service's text onto the screen
+    function refreshScreen() {
+        textareaElement.value = editorService.getCurrentText();
+        renderLineNumbers();
+        updateUndoButtonEnabledState();
+    }
+
+    // a command replaced the text -> redraw
+    editorService.subscribeToTextReplaced(refreshScreen);
+
+    refreshScreen(); // first draw
 }
