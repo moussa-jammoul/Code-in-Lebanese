@@ -1,9 +1,9 @@
 
 .editor {
-    flex: 7 1 0;          
+    flex: 1 1 0;          
     min-height: 0;
     display: flex;
-    opacity: var(--editor-opacity);
+    text-shadow: 0 1px 3px #000a;
 }
 
 .editor__input,
@@ -20,7 +20,6 @@
     min-width: 56px;
     padding-left: 16px;
     padding-right: 14px;
-    background: var(--gutter-bg);
     color: var(--gutter-text);
     border-right: 1px solid var(--gutter-border);
     text-align: right;

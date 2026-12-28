@@ -1,0 +1,62 @@
+
+:root {
+    --red: #c8202b;
+    --green: #2e9e5b;
+    --accent: var(--green);
+    --text: #eef4f0;
+    --text-muted: #a9bdb2;
+    --selection: rgba(46, 158, 91, 0.45);
+    --caret: #ff5a61;
+
+    --desktop-bg-color: #06100c;
+    --desktop-mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%2313281e' d='M0 200L180 110L320 170L520 60L700 160L900 90L1100 180L1280 100L1440 150V320H0Z'/%3E%3Cpath fill='%23081510' d='M0 270L240 190L430 250L660 170L880 260L1120 200L1300 255L1440 220V320H0Z'/%3E%3C/svg%3E");
+    --desktop-stars:
+        radial-gradient(1px 1px at 40px 60px, rgba(255,255,255,.6), transparent 100%),
+        radial-gradient(1px 1px at 190px 150px, rgba(255,255,255,.35), transparent 100%);
+    --desktop-sky: linear-gradient(180deg, #06100c 0%, #0e241b 55%, #2c2420 82%, #8c2a2f 100%);
+    --shape-left: linear-gradient(135deg, #2f9a62, #0d4a2c);
+    --shape-right: linear-gradient(200deg, #c0454b, #5c1218);
+
+    --glass: linear-gradient(120deg, #ffffff17 0%, #ffffff05 35%, #ffffff03 65%, #ffffff0d 100%);
+    --glass-blur: blur(22px) saturate(170%);
+    --glass-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #ffffff14, 0 24px 60px #02030d80;
+    --window-surface: #0e1b16cc;
+    --window-border: #ffffff30;
+    --window-divider: #ffffff1a;
+    --window-radius: 16px;
+    --window-glow: 0 18px 60px #2e9e5b55;
+    --titlebar-bg: #ffffff0a;
+    --titlebar-height: 44px;
+
+    --dot-close: #ff5f57;
+    --dot-minimize: #febc2e;
+    --dot-maximize: #28c840;
+    --dot-size: 12px;
+
+    --button-bg: #ffffff1a;
+    --button-bg-hover: #ffffff2e;
+    --button-border: #ffffff40;
+    --button-primary-bg: linear-gradient(100deg, #e0303a, #c41d27, #f0565c, #e0303a);
+    --button-primary-glow: 0 6px 22px #c8202b99;
+
+    --drawer-handle: linear-gradient(100deg, #b81c27, #0f6b3a);
+    --drawer-surface: #0c1f16f2;
+    --drawer-input: #ffffff10;
+
+    --gutter-text: #a9c2b4;
+    --gutter-border: #ffffff14;
+    --terminal-surface: #0c1612e6;
+    --terminal-text: #d9f2e2;
+    --terminal-prompt: #3fbf74;
+    --terminal-cursor: #d9f2e2;
+    --terminal-line-height: 20px;
+    --terminal-selection: #ffffff38;
+    --scrollbar-thumb: #ffffff38;
+
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-size: 14px;
+    --line-height: 26px;
+    --content-padding: 14px;
+    --ease: cubic-bezier(.2, .9, .2, 1);
+}

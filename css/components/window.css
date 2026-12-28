@@ -1,83 +1,55 @@
-
+/* macOS-style glass window, used by the editor and the terminal */
 .window {
-    flex: 3;
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background: var(--editor-surface);
-    -webkit-backdrop-filter: var(--window-backdrop);
-    backdrop-filter: var(--window-backdrop);
+    overflow: hidden;
+    background: var(--window-surface);
     border: 1px solid var(--window-border);
     border-radius: var(--window-radius);
-    box-shadow: var(--window-shadow-inactive);
-    overflow: hidden;
-    transition: box-shadow var(--transition-fast);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition: transform .5s var(--ease), box-shadow .5s, border-color .5s;
 }
+.window--editor { flex: 3 1 0; z-index: 1; background: var(--glass); box-shadow: var(--glass-shadow); }
 
-.window:hover,
-.window:focus-within {
-    box-shadow: var(--window-shadow-active);
-    border-color: var(--accent);
-    box-shadow: var(--focus-ring);
-    z-index: 1;
+
+.window::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), var(--caret), transparent);
+    transition: left .9s;
 }
+.window:hover::before, .window:focus-within::before,
+.dock:hover .window::before { left: 100%; }
 
-
+.window--editor:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow), var(--window-glow); }
+.dock:hover .window, .dock:focus-within .window { border-color: var(--green); box-shadow: var(--window-glow); }
 
 .window__titlebar {
     flex: 0 0 var(--titlebar-height);
     display: flex;
     align-items: center;
+    gap: 14px;
     padding: 0 16px;
     background: var(--titlebar-bg);
     border-bottom: 1px solid var(--window-divider);
-    transition: background var(--transition-fast);
+    font-size: 13px;
 }
-.window:not(:focus-within) .window__titlebar {
-    background: var(--titlebar-bg-inactive);
-}
+.window__title { display: flex; align-items: center; gap: 8px; }
+.window__icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.window__dots {
-    display: flex;
-    gap: 8px;
-}
-
-.window__dot {
-    position: relative;
-    width: var(--dot-size);
-    height: var(--dot-size);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-    transition: background var(--transition-fast);
-}
+.window__dots { display: flex; gap: 8px; }
+.window__dot { width: var(--dot-size); height: var(--dot-size); border-radius: 50%; }
 .window__dot--close    { background: var(--dot-close); }
 .window__dot--minimize { background: var(--dot-minimize); }
 .window__dot--maximize { background: var(--dot-maximize); }
 
-
-.window:not(:focus-within) .window__dots:not(:hover) .window__dot {
-    background: var(--dot-inactive);
-}
-
-
-.window__dot::after {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font: 700 9px/1 var(--font-ui);
-    color: var(--dot-glyph);
-    opacity: 0;
-    transition: opacity var(--transition-fast);
-}
-.window__dot--close::after    { content: "\00d7"; font-size: 11px; }
-.window__dot--minimize::after { content: "\2212"; }
-.window__dot--maximize::after { content: "+"; }
-.window__dots:hover .window__dot::after { opacity: 1; }
-
-
-.window__actions {
-    margin-left: auto;
-    display: flex;
-    gap: 8px;
-}
+/* Run, Undo (and Stop, which is added here while code runs) */
+.window__actions { margin-left: auto; display: flex; gap: 10px; }
