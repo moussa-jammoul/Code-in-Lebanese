@@ -1,16 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code in Lebanese</title>
+    <title>lebnan code</title>
 
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 
+    
+    <link rel="stylesheet" href="css/themes/macose-dark.css">
+
    
-    <link rel="stylesheet" href="css/themes/lebanon.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components/window.css">
     <link rel="stylesheet" href="css/components/button.css">
@@ -20,73 +24,53 @@
 </head>
 <body>
     <main class="desktop">
+      <section class="view">
+        <!-- One connected window: editor on top, terminal docked below -->
+        <section class="window" aria-label="Editor and terminal">
 
-        <header class="app-header">
-            <h1 class="app-header__brand">
-                <svg class="app-header__flag" viewBox="0 0 36 24" role="img" aria-label="Flag of Lebanon">
-                    <rect width="36" height="24" fill="#fff"/>
-                    <path d="M0 0h36v6H0zM0 18h36v6H0z" fill="#ee161f"/>
-                    <path fill="#00a651" d="M18 6.4l2.4 2.5h-1.2l3.6 2.6h-2.1l4.6 3.1h-3.1l2.6 2h-5.9v1.2h-1.8v-1.2h-5.9l2.6-2h-3.1l4.6-3.1h-2.1l3.6-2.6h-1.2z"/>
-                </svg>
-                Code in Lebanese
-            </h1>
-
-            <div class="window__actions">
-                <button id="undo-button" class="button" type="button" title="Undo (Ctrl+Z)">
-                    <svg class="button__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M6 3 2.5 6.5 6 10"/><path d="M3 6.5h6a4 4 0 0 1 0 8H7"/>
-                    </svg>
-                    Undo
-                </button>
-                <button id="run-button" class="button button--primary" type="button" title="Run code">
-                    <svg class="button__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M4 2.5v11l10-5.5z"/>
-                    </svg>
-                    Run
-                </button>
-            </div>
-        </header>
-
-        <!-- Code editor -->
-        <section class="window window--editor" aria-label="Code editor">
             <header class="window__titlebar">
                 <span class="window__dots" aria-hidden="true">
                     <i class="window__dot window__dot--close"></i>
                     <i class="window__dot window__dot--minimize"></i>
                     <i class="window__dot window__dot--maximize"></i>
                 </span>
-                <span class="window__title">
-                    <svg class="window__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
-                    main
-                </span>
+
+                <div class="window__actions">
+                    <button id="undo-button" class="button" type="button" title="Undo (Ctrl+Z)">
+                        <svg class="button__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 3.5 2.5 7 6 10.5"/>
+                            <path d="M3 7h6.5a4 4 0 0 1 0 8H7"/>
+                        </svg>
+                        Undo
+                    </button>
+                    <button id="run-button" class="button button--primary" type="button" title="Run code">
+                        <svg class="button__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M4.5 2.8v10.4a.7.7 0 0 0 1.07.6l8.2-5.2a.7.7 0 0 0 0-1.2L5.57 2.2a.7.7 0 0 0-1.07.6Z"/>
+                        </svg>
+                        Run
+                    </button>
+                </div>
             </header>
 
+            <!-- Code editor -->
             <div class="editor">
                 <div id="editor-gutter" class="editor__gutter" aria-hidden="true"></div>
                 <textarea id="editor-input" class="editor__input"
                           wrap="off" spellcheck="false" autocomplete="off"
                           autocapitalize="off" aria-label="Code" autofocus></textarea>
             </div>
-        </section>
 
-        <!-- Terminal, with the assistant drawer in front of it -->
-        <div class="dock">
-            <section class="window terminal-panel" aria-label="Terminal">
-                <header class="window__titlebar">
-                    <span class="window__dots" aria-hidden="true">
-                        <i class="window__dot window__dot--close"></i>
-                        <i class="window__dot window__dot--minimize"></i>
-                        <i class="window__dot window__dot--maximize"></i>
-                    </span>
-                    <span class="window__title">
-                        <svg class="window__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M13 17h6"/></svg>
-                        Terminal
-                    </span>
+            <!-- Terminal panel -->
+            <section class="terminal-panel" aria-label="Terminal">
+                <header class="terminal-panel__header">
+                    <span class="terminal-panel__title">Terminal</span>
                 </header>
 
                 <div id="terminal" class="terminal" tabindex="0">
                     <div id="terminal-output" class="terminal__output"></div>
+
+                    <!-- Prompt: sits under the last output line -->
                     <div class="terminal__prompt" aria-hidden="true">
                         <span class="terminal__prompt-symbol">$</span>
                         <span class="terminal__cursor"></span>
@@ -94,12 +78,18 @@
                 </div>
             </section>
 
-            <section class="assistant__panel" id="assistant__panel" tabindex="0" aria-label="Assistant">
-                <div class="assistant__box"></div>
-                <div class="assistant__textarea"></div>
-            </section>
-        </div>
+        </section>
+        <section class="assistant__panel" id="assistant__panel">
+            <div class="assistant__box">
+
+            </div>
+            <div class="assistant__textarea">
+
+            </div>
+        </section>
+      </section>
     </main>
+
 
     <script type="module" src="js/main.js"></script>
 </body>

@@ -1,0 +1,107 @@
+
+:root {
+       
+    --assistant-panel-bg: #1a1a26;
+    --assistant-panel-header: #2a2a36;
+    --assistant-panel-padding: 1.25rem;
+    --assistant-panel-min-width: 280px;
+    --assistant-panel-min-height: 240px;
+    --assistant-panel-grow: 1.6;
+    --assistant-panel-scale: 1.01;
+    --assistant-panel-speed: 350ms;
+    --assistant-panel-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --assistant-panel-dot-gap: 20px;
+    --assistant-text-muted: #8b8d9b;
+    --assistant-input-bg: rgba(255, 255, 255, 0.05);
+    --assistant-gap: 12px;
+
+    
+    --desktop-bg-color: #070b18;
+    --desktop-stars:
+        radial-gradient(1px 1px at 40px 60px, rgba(255, 255, 255, 0.6), transparent 100%),
+        radial-gradient(1px 1px at 190px 150px, rgba(255, 255, 255, 0.35), transparent 100%),
+        radial-gradient(1.5px 1.5px at 300px 40px, rgba(255, 255, 255, 0.45), transparent 100%);
+    --desktop-mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23141a33' d='M0 200L180 110L320 170L520 60L700 160L900 90L1100 180L1280 100L1440 150V320H0Z'/%3E%3Cpath fill='%230a0e1d' d='M0 270L240 190L430 250L660 170L880 260L1120 200L1300 255L1440 220V320H0Z'/%3E%3C/svg%3E");
+    --desktop-sky: linear-gradient(180deg, #070b18 0%, #121a38 55%, #3a2547 82%, #8a4a4f 100%);
+    --desktop-padding: clamp(14px, 3vw, 30px);
+    --desktop-max-width: 1400px;
+    
+    --editor-surface: rgba(28, 28, 33, 0.74);
+    --editor-opacity: 0.85;
+    --window-backdrop: blur(28px) saturate(170%);
+    --window-radius: 12px;
+    --window-border: rgba(255, 255, 255, 0.14);
+    --window-divider: rgba(255, 255, 255, 0.09);
+    --window-shadow-active:
+        0 0 0 0.5px rgba(0, 0, 0, 0.6),
+        0 24px 60px rgba(0, 0, 0, 0.50),
+        0 6px 16px rgba(0, 0, 0, 0.30);
+    --window-shadow-inactive:
+        0 0 0 0.5px rgba(0, 0, 0, 0.5),
+        0 10px 28px rgba(0, 0, 0, 0.30);
+
+   
+    --titlebar-bg: rgba(255, 255, 255, 0.07);
+    --titlebar-bg-inactive: rgba(255, 255, 255, 0.03);
+    --titlebar-height: 44px;
+
+    
+    --dot-close: #ff5f57;
+    --dot-minimize: #febc2e;
+    --dot-maximize: #28c840;
+    --dot-inactive: rgba(255, 255, 255, 0.18);
+    --dot-glyph: rgba(0, 0, 0, 0.55);
+    --dot-size: 12px;
+
+   
+    --accent: #307fff;
+    --accent-soft: #3d9bff;
+
+    
+    --button-bg: rgba(255, 255, 255, 0.09);
+    --button-bg-hover: rgba(255, 255, 255, 0.15);
+    --button-text: #e8e8ed;
+    --button-border: rgba(255, 255, 255, 0.10);
+    --button-highlight: rgba(255, 255, 255, 0.10);
+    --button-radius: 7px;
+    --button-primary-bg: linear-gradient(180deg, #3d9bff 0%, #0a84ff 100%);
+    --button-primary-bg-hover: linear-gradient(180deg, #55a8ff 0%, #2492ff 100%);
+    --button-primary-text: #ffffff;
+    --focus-ring: 0 0 0 1.5px rgba(10, 39, 255, 0.297);
+
+   
+    --text: #e6e6eb;
+    --selection: rgba(10, 132, 255, 0.40);
+    --caret: #3d9bff;
+
+    
+    --gutter-bg: rgba(255, 255, 255, 0.03);
+    --gutter-text: #686a78;
+    --gutter-border: rgba(255, 255, 255, 0.07);
+
+   
+    --terminal-surface: rgba(8, 8, 10, 0.93);  
+    --terminal-header-bg: rgba(255, 255, 255, 0.04);
+    --terminal-header-height: 32px;
+    --terminal-header-text: #a1a1aa;
+    --terminal-text: #d4d4d8;
+    --terminal-prompt: #30d158;
+    --terminal-cursor: #d4d4d8;
+    --terminal-line-height: 20px;
+    --terminal-selection: rgba(255, 255, 255, 0.22);
+
+   
+    --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
+
+   
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-size: 13.5px;
+    --line-height: 22px;
+    --content-padding: 16px;
+
+
+    --transition-fast: 120ms ease;
+}
+
