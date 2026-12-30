@@ -18,7 +18,7 @@ export const KEYWORDS = {
     // ── Control Flow ───────────────────────────────────────────────
     if: {
         js: "if",
-        aliases: ["iza", "aza", "idha", "law"]
+        aliases: ["iza", "eza", "idha", "law"]
     },
     else: {
         js: "else",

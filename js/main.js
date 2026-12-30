@@ -1,7 +1,7 @@
 
 import { mountAssistantPanel } from "./features/assistant/ui/assistant_panel.view.js";
 import { ChatViewService } from "./features/assistant/ui/chat_view.service.js";
-import { ChatService } from "./features/assistant/service/chats_service.js";
+import { AvailableCommands, ChatService } from "./features/assistant/service/chats_service.js";
 import { ChatMessage } from "./features/assistant/utils/chat_message.js";
 import { Sender } from "./features/assistant/utils/sender.js";
 import { AssistantCommands } from "./features/assistant/utils/commands.js";
@@ -13,18 +13,34 @@ import { vectorizeAllRULES } from "./features/code/translator/utils/rules/load_v
 
 import { TerminalService } from "./features/terminal/service/terminal.service.js";
 import { mountTerminalView } from "./features/terminal/ui/terminal.view.js";
+import { RecommandationService } from "../core/recommandation_service.js";
+import { CaretBox } from "../core/CaretBox/service/caretbox.js";
+import { KEYWORDS } from "./features/code/translator/utils/rules/rules.js";
+import { getAllAliases } from "../core/utils/getTranslatorAliases.js";
+import { mountAssistantRecommendation } from "./features/assistant/ui/mount_assistant_recommendation.js";
 
 const editorService = new EditorService("Code in Lebanese!");
 
 //before running anything ,vectorize all stored rules one time
 // (to be passed to matchKeyword(word, VECTORS_INDEX) by the translate service)
 export const VECTORS_INDEX = vectorizeAllRULES();
+const aliases = getAllAliases(KEYWORDS);
+let editorTextArea = document.getElementById("editor-input");
+
+let caretBoxEditorService = new CaretBox(editorTextArea);
+let editorRecommandationService = new  RecommandationService(
+    {
+        keys:aliases,
+        caretBox:caretBoxEditorService
+    }
+);
 
 mountEditorView(
     {
-        textareaElement: document.getElementById("editor-input"),
+        textareaElement: editorTextArea,
         lineNumbersElement: document.getElementById("editor-gutter"),
         undoButtonElement: document.getElementById("undo-button"),
+        recommandationService:editorRecommandationService
     },
     editorService
 );
@@ -54,10 +70,26 @@ const assistantPanelElements = mountAssistantPanel(document.getElementById("assi
     onSend: (text) => chatService.addMessage(new ChatMessage(Sender.USER, text)),
 });
 
+
 const chatService = new ChatService(
     new ChatViewService(assistantPanelElements),
     new AssistantCommands(editorService, translateService , terminalService , runButton)
 );
+
+let caretBoxAssistantService = new CaretBox(assistantPanelElements.input);
+let assistantRecommandationService = new  RecommandationService(
+    {
+        keys:AvailableCommands,
+        caretBox:caretBoxAssistantService
+    }
+);
+
+mountAssistantRecommendation({
+    textArea:assistantPanelElements.input,
+    recommendationService:assistantRecommandationService,
+});
+
+
 
 
 

@@ -28,13 +28,12 @@ export class ChatViewService extends OutPutService {
     }
 
 
-    appendOutputText(message) {
-        
-        this.appendOutputList([message]);
+    appendOutputText(message) {    
+        this.appendOutputListOfText([message]);
     }
 
     
-    appendOutputList(messages) {
+    appendOutputListOfText(messages) {
         if (messages.length === 0) return;
 
         this.#emptyElement.hidden = true; 

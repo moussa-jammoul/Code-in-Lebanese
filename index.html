@@ -1,20 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lebnan code</title>
-
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-
-    
-    <link rel="stylesheet" href="css/themes/macose-dark.css">
+    <title>Code in Lebanese</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=IBM+Plex+Mono&display=swap">
 
    
+    <link rel="stylesheet" href="css/themes/lebanon.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components/window.css">
     <link rel="stylesheet" href="css/components/button.css">
@@ -23,54 +16,55 @@
     <link rel="stylesheet" href="css/components/assistant.css">
 </head>
 <body>
-    <main class="desktop">
-      <section class="view">
-        <!-- One connected window: editor on top, terminal docked below -->
-        <section class="window" aria-label="Editor and terminal">
+    <header class="app-header">
+        <svg class="app-header__flag" viewBox="0 0 36 24" role="img" aria-label="Flag of Lebanon">
+            <path fill="#fff" d="M0 0h36v24H0z"/>
+            <path fill="#d71920" d="M0 0h36v5H0zM0 19h36v5H0z"/>
+            <path fill="#00843d" d="M18 5.5l2.6 2.8h-1.3l3.8 2.8h-2.2l4.8 3.2h-3.2l2.7 2.2H19v2h-2v-2h-6.2l2.7-2.2h-3.2l4.8-3.2h-2.2l3.8-2.8h-1.3z"/>
+        </svg>
+        <h1 class="app-header__brand">Code in Lebanese</h1>
 
+        
+    </header>
+
+    <main class="workspace">
+        <section class="window window--editor" aria-label="Code editor">
             <header class="window__titlebar">
                 <span class="window__dots" aria-hidden="true">
                     <i class="window__dot window__dot--close"></i>
                     <i class="window__dot window__dot--minimize"></i>
                     <i class="window__dot window__dot--maximize"></i>
                 </span>
-
+                <span>main</span>
                 <div class="window__actions">
                     <button id="undo-button" class="button" type="button" title="Undo (Ctrl+Z)">
-                        <svg class="button__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M6 3.5 2.5 7 6 10.5"/>
-                            <path d="M3 7h6.5a4 4 0 0 1 0 8H7"/>
-                        </svg>
+                        <svg class="button__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.5h6a3.8 3.8 0 0 1 0 7.5H7"/></svg>
                         Undo
                     </button>
                     <button id="run-button" class="button button--primary" type="button" title="Run code">
-                        <svg class="button__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                            <path d="M4.5 2.8v10.4a.7.7 0 0 0 1.07.6l8.2-5.2a.7.7 0 0 0 0-1.2L5.57 2.2a.7.7 0 0 0-1.07.6Z"/>
-                        </svg>
+                        <svg class="button__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3v10l9-5z"/></svg>
                         Run
                     </button>
                 </div>
             </header>
-
-            <!-- Code editor -->
             <div class="editor">
                 <div id="editor-gutter" class="editor__gutter" aria-hidden="true"></div>
-                <textarea id="editor-input" class="editor__input"
-                          wrap="off" spellcheck="false" autocomplete="off"
-                          autocapitalize="off" aria-label="Code" autofocus></textarea>
+                <textarea id="editor-input" class="editor__input" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code" autofocus></textarea>
             </div>
+        </section>
 
-            <!-- Terminal panel -->
-            <section class="terminal-panel" aria-label="Terminal">
-                <header class="terminal-panel__header">
-                    <span class="terminal-panel__title">Terminal</span>
+        <div class="dock">
+            <section class="window terminal-panel" aria-label="Terminal">
+                <header class="window__titlebar">
+                    <span class="window__dots" aria-hidden="true">
+                        <i class="window__dot window__dot--close"></i>
+                        <i class="window__dot window__dot--minimize"></i>
+                        <i class="window__dot window__dot--maximize"></i>
+                    </span>
+                    <span>Terminal</span>
                 </header>
-
                 <div id="terminal" class="terminal" tabindex="0">
                     <div id="terminal-output" class="terminal__output"></div>
-
-                    <!-- Prompt: sits under the last output line -->
                     <div class="terminal__prompt" aria-hidden="true">
                         <span class="terminal__prompt-symbol">$</span>
                         <span class="terminal__cursor"></span>
@@ -78,18 +72,17 @@
                 </div>
             </section>
 
-        </section>
-        <section class="assistant__panel" id="assistant__panel">
-            <div class="assistant__box">
-
-            </div>
-            <div class="assistant__textarea">
-
-            </div>
-        </section>
-      </section>
+            <section class="assistant__panel" id="assistant__panel" tabindex="0" aria-label="Assistant">
+                <div class="assistant__box"></div>
+                <div class="assistant__textarea"></div>
+            </section>
+        </div>
     </main>
 
+    <footer class="app-footer">
+        <p><b>About the project.</b> Code in Lebanese lets beginners write code with Lebanese words. It translates them into JavaScript and runs it in the browser, so you can learn programming logic first, in the language you already speak.</p>
+        <p class="app-footer__author">© 2026 Moussa Jammoul, second-year Computer Science student at the Lebanese University. All rights reserved.</p>
+    </footer>
 
     <script type="module" src="js/main.js"></script>
 </body>

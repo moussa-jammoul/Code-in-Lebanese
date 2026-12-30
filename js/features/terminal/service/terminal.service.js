@@ -22,6 +22,13 @@ export class TerminalService extends OutPutService {
         this.#notifyAllChangeListeners();
     }
 
+    appendOutputListOfText(listOfTextToAppend){
+        for (textToAppend of listOfTextToAppend){
+             this.#currentOutputText = appendTextAsNewLine(this.#currentOutputText, textToAppend);
+             this.#notifyAllChangeListeners();
+        }
+    }
+
     clearText(){
         this.#currentOutputText = "";
         this.#notifyAllChangeListeners();

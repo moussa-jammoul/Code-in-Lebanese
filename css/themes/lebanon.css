@@ -1,0 +1,22 @@
+
+:root {
+    --bg: #141311;
+    --header: #1a1916;
+    --panel: #1d1b18;
+    --bar: #24221d;
+    --line: #34312a;
+    --ink: #efe9da;
+    --ink-soft: #cfc8b6;
+    --red: #d71920;
+    --red-soft: #ff6b6f;
+    --green: #1fa35b;
+    --green-bright: #3ecf78;
+    --terminal-bg: #100f0d;
+    --terminal-ink: #e8e0cd;
+    --radius: 6px;
+    --gap: 1px;
+    --header-height: 72px;
+    --font-ui: "Inter", "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", Consolas, monospace;
+    --cedar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 4 24 18'%3E%3Cpath fill='%231fa35b' d='M18 5.5l2.6 2.8h-1.3l3.8 2.8h-2.2l4.8 3.2h-3.2l2.7 2.2H19v2h-2v-2h-6.2l2.7-2.2h-3.2l4.8-3.2h-2.2l3.8-2.8h-1.3z'/%3E%3C/svg%3E");
+}

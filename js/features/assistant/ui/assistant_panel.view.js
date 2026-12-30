@@ -34,7 +34,7 @@ export function mountChatBody(container) {
   empty.append(
     icon,
     el('h3', 'assistant__greeting', 'Assist'),
-    el('p', 'assistant__subtitle', 'Use /help for help')
+    el('p', 'assistant__subtitle', 'write help for help')
   );
 
   const messages = el('div', 'assistant__messages');
