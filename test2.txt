@@ -1,0 +1,8 @@
+hotole count = 3;
+
+talama (count akbar 0) {
+  ktob(count);
+  count = count na2es 1;
+}
+
+tba3("Done!");

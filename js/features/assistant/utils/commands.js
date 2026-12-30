@@ -1,10 +1,11 @@
-// The LOGIC behind the commands. Nothing here prints or replies:
+// The LOGIC behind the commands nothing here prints or replies
 // every method only returns its result, and ChatService decides how to show it.
 import { getDocumentation } from "../data/documentation.js";
 import { KEYWORDS } from "../../code/translator/utils/rules/rules.js";
 import { codeExample } from "../data/code_example.js";
 import { compileAndRun } from "../../code/executable/service/runner.js";
 import { COMMANDS_TASKS } from "../data/help_methods.js";
+import { AVAILABLE_RULES } from "../../code/translator/utils/rules/available_rules.js";
 
 export class AssistantCommands {
     #editorService;
@@ -41,8 +42,8 @@ export class AssistantCommands {
     
     getKeywords() {
         let data = [];
-        for (const [meaning, related] of Object.entries(KEYWORDS)) {
-            let meaningAliases = `${meaning} : ${JSON.stringify(related.aliases)}`;
+        for (const [meaning, related] of Object.entries(AVAILABLE_RULES)) {
+            let meaningAliases = `${meaning} : ${JSON.stringify(related)}`;
             data.push(meaningAliases);
         }
 

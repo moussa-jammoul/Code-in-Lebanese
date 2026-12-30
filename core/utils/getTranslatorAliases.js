@@ -1,3 +1,3 @@
-export function getAllAliases(keywords) {
-  return [...Object.values(keywords).flatMap((entry) => entry.aliases)];
+export function getAllAliases(rules) {
+  return [...new Set(Object.values(rules).flat().map((alias) => alias.trim()))];
 }

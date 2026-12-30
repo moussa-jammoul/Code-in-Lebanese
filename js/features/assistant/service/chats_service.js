@@ -49,7 +49,7 @@ export class ChatService {
         commandName = commandName.toLowerCase();
         
         if (!Object.hasOwn(this.#commands, commandName)) {
-            this.#reply("Command not found", "Run /help for more information");
+            this.#reply("Command not found", "Run help for more information");
             return;
         }
         this.#commands[commandName]();

@@ -18,13 +18,14 @@ import { CaretBox } from "../core/CaretBox/service/caretbox.js";
 import { KEYWORDS } from "./features/code/translator/utils/rules/rules.js";
 import { getAllAliases } from "../core/utils/getTranslatorAliases.js";
 import { mountAssistantRecommendation } from "./features/assistant/ui/mount_assistant_recommendation.js";
+import { AVAILABLE_RULES } from "./features/code/translator/utils/rules/available_rules.js";
 
 const editorService = new EditorService("Code in Lebanese!");
 
 //before running anything ,vectorize all stored rules one time
 // (to be passed to matchKeyword(word, VECTORS_INDEX) by the translate service)
 export const VECTORS_INDEX = vectorizeAllRULES();
-const aliases = getAllAliases(KEYWORDS);
+const aliases = getAllAliases(AVAILABLE_RULES);
 let editorTextArea = document.getElementById("editor-input");
 
 let caretBoxEditorService = new CaretBox(editorTextArea);

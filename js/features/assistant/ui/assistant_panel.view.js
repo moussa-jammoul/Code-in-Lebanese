@@ -48,7 +48,7 @@ export function mountChatTextarea(container, { onSend } = {}) {
   const composer = el('div', 'assistant__composer');
   const input = el('textarea', 'assistant__input');
   input.rows = 2;
-  input.placeholder = 'Type a command, e.g. /help';
+  input.placeholder = 'Type a command, e.g. help';
   input.setAttribute('aria-label', 'Message the assistant');
 
   const toolbar = el('div', 'assistant__toolbar');

@@ -11,8 +11,11 @@ import { sanitizeWord } from "../utils/sanitize.js";
 
 export class TranslateService {
 
+
+
     #parsedData = [];
-   
+    #variablesObjectsNames = new Set(); //each time we detect a variable name 
+    #insideADefinition = false;
     #stringType = null;
 
     constructor() {
@@ -21,14 +24,16 @@ export class TranslateService {
     
     resetTranslateConfigs(){
         this.#parsedData = [];
-     
+        this.#variablesObjectsNames.clear();
+        this.#insideADefinition = false;
         this.#stringType = null;
+
     }
 
 
     tokenizeCode(code){
        
-       code = code.replace(/ *(\r?\n|(?:=>|[{}()"`';])) */g, ' $1 ');
+       code = code.replace(/ *(\r?\n|(?:=>|[{}()"`';:\.,<>])) */g, ' $1 ');
        this.#parsedData = code.split(" ");
     }
 
@@ -66,6 +71,7 @@ export class TranslateService {
     parseCode(code){
         this.tokenizeCode(code);
         let newCode = [];
+        const definitionKeywords = new Set(["let", "const", "class", "function", "catch"]);
         
         
 
@@ -77,8 +83,17 @@ export class TranslateService {
             }
 
             if(!this.checkIfInsideString(result)){
-
-               result = matchKeyword(result , VECTORS_INDEX);//return the same word if nothing match
+                if (this.#insideADefinition) {
+                    if (result !== "" && !/^[{}()"`';:.,<>\r\n]+$/.test(result)) {
+                        this.#variablesObjectsNames.add(result);
+                        this.#insideADefinition = false;
+                    }
+                } else if (!this.#variablesObjectsNames.has(result)) {
+                    result = matchKeyword(result , VECTORS_INDEX);//return the same word if nothing match
+                    if (definitionKeywords.has(result)) {
+                        this.#insideADefinition = true;
+                    }
+                }
             }
             
             newCode.push(result);

@@ -18,7 +18,7 @@ export const KEYWORDS = {
     // ── Control Flow ───────────────────────────────────────────────
     if: {
         js: "if",
-        aliases: ["iza", "eza", "idha", "law"]
+        aliases: ["eza", "law"]
     },
     else: {
         js: "else",
@@ -56,10 +56,7 @@ export const KEYWORDS = {
     },
 
     // ── Functions ──────────────────────────────────────────────────
-    function: {
-        js: "function",
-        aliases: ["amol", "aomol" , "amal"]
-    },
+   
     return: {
         js: "return",
         aliases: ["raja" , "rajea"]
@@ -91,7 +88,7 @@ export const KEYWORDS = {
     // ── Logical Operators ──────────────────────────────────────────
     and: {
         js: "&&",
-        aliases: ["kaman", "kamana"]
+        aliases: ["kamen" , "kamena"]
     },
     or: {
         js: "||",
@@ -153,7 +150,7 @@ export const KEYWORDS = {
     // ── Error Handling ─────────────────────────────────────────────
     try: {
         js: "try",
-        aliases: ["jarab" , "jareb"]
+        aliases: ["jarib" , "jareb"]
     },
     catch: {
         js: "catch",

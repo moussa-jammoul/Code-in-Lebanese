@@ -1,0 +1,12 @@
+saf Greeter {
+  bani(personName) {
+    hayda.personName = personName;
+  }
+
+  sayHi() {
+    farjina("Hi", hayda.personName);
+  }
+}
+
+hotole user = jdid Greeter("Moussa");
+user.sayHi();

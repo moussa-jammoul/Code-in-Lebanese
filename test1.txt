@@ -1,0 +1,7 @@
+hot num = 7;
+
+eza (num ba2i 2 betsewe 0) {
+  tba3("Even");
+} eza_la {
+  tba3("Odd");
+}
