@@ -210,4 +210,27 @@ export const KEYWORDS = {
         js: "set",
         aliases: ["hadid"] 
     },
+
+    //list stuff_______________________
+    length:{
+        js:"length",
+        aliases: ["tula" , "arda" , "tulo" , "toul"]
+    },
+
+    push:{
+        js:"push",
+        aliases: ["zedla" ,"zidla" ,"zdla"]
+    },
+    pop:{
+        js:"pop",
+        aliases: ["shil_ekher_wehde" , "shil_akhir" , "im_ekher_wehde"]
+    },
+    find:{
+        js:"find",
+        aliases: ["fatesh_ala" , "fateshle_ala" , "fateshle"]
+    },
+    join:{
+        js:"join",
+        aliases: ["jameon" , "jamele_hene" , "jamele_yehon"]
+    }
 };

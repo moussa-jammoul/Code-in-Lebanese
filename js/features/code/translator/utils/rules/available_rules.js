@@ -69,4 +69,11 @@ export const AVAILABLE_RULES = {
   "static": ["mushtarak"],
   "get": ["jib", "jeb", "jeble"],
   "set": ["hadid"],
+
+  //___ List stuff ________________________________________________
+  "length" : ["tula" , "3arda" , "tulo" , "tul"],
+  "push" : ["zedla" ,"zidla"],
+  "pop" : ["shil_ekher_wehde" , "shil_akhir" , "2im_ekher_wehde"],
+  "find":  ["fatesh_3ala" , "fateshle_3ala" , "fateshle"],
+  "join" : ["jame3on" , "jame3le_hene" , "jame3le_yehon"],
 };
